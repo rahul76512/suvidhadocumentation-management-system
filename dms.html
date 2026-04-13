@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUVIDHA DOCUMENTS — Documentation Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f3f0;
+  --surface: #ffffff;
+  --surface2: #f9f8f6;
+  --border: #e2e0db;
+  --border2: #ccc9c2;
+  --text: #1a1916;
+  --text2: #6b6861;
+  --text3: #9c9890;
+  --accent: #2563eb;
+  --accent-bg: #eff4ff;
+  --green: #16a34a;
+  --green-bg: #f0fdf4;
+  --green-border: #bbf7d0;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --red-border: #fecaca;
+  --blue: #2563eb;
+  --blue-bg: #eff4ff;
+  --blue-border: #bfdbfe;
+  --pink: #db2777;
+  --pink-bg: #fdf2f8;
+  --pink-border: #fbcfe8;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+/* Topbar */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--text);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.logo-text { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+.logo-sub { font-size: 11px; color: var(--text3); }
+.topbar-date { font-size: 12px; color: var(--text2); font-family: 'JetBrains Mono', monospace; }
+
+/* Nav tabs */
+.nav-tabs {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  display: flex;
+  overflow-x: auto;
+  gap: 2px;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all .15s;
+  user-select: none;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Area tabs */
+.area-tabs {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  display: flex;
+  overflow-x: auto;
+  gap: 4px;
+  scrollbar-width: none;
+}
+.area-tabs::-webkit-scrollbar { display: none; }
+.area-tab {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  margin: 5px 0;
+  white-space: nowrap;
+  transition: all .15s;
+  user-select: none;
+}
+.area-tab:hover { background: var(--border); color: var(--text); }
+.area-tab.active { background: var(--text); color: #fff; }
+.area-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 600;
+  margin-left: 4px;
+  background: rgba(255,255,255,0.25);
+}
+.area-tab:not(.active) .area-count { background: var(--border); color: var(--text2); }
+
+/* Main content */
+.main { padding: 14px; max-width: 1400px; margin: 0 auto; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.stat-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
+.stat-value { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; }
+.stat-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.card-title { font-size: 13px; font-weight: 600; }
+.card-body { padding: 14px 16px; }
+
+/* Form */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .4px; }
+input, select, textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color .15s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+input[readonly] { background: var(--surface2); color: var(--text2); cursor: default; }
+textarea { resize: vertical; min-height: 64px; }
+.input-id { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--text3);
+  padding: 10px 0 6px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+.section-label:first-child { border-top: none; padding-top: 0; }
+
+/* Buttons */
+.btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  transition: all .15s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { background: var(--surface2); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--text); color: #fff; border-color: var(--text); }
+.btn-primary:hover { background: #333; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-icon { padding: 5px 8px; font-size: 13px; }
+.btn-danger { color: var(--red); border-color: var(--red-border); }
+.btn-danger:hover { background: var(--red-bg); }
+.btn-wa { color: #16a34a; border-color: var(--green-border); }
+.btn-wa:hover { background: var(--green-bg); }
+.form-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+/* Table */
+.tbl-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--text3);
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface2); }
+.app-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid;
+}
+.b-issued { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.b-process { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+.b-pending { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.b-rejected { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.b-query { background: var(--pink-bg); color: var(--pink); border-color: var(--pink-border); }
+.b-paid { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.b-partial { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.b-unpaid { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.b-direct { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+.b-cafe { background: var(--pink-bg); color: var(--pink); border-color: var(--pink-border); }
+.rem-neg { color: var(--red); font-weight: 600; }
+
+/* Search bar */
+.search-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.search-bar input { max-width: 220px; min-width: 160px; }
+.search-bar select { min-width: 130px; }
+
+/* Modal */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 12px;
+  overflow-y: auto;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-title { font-size: 14px; font-weight: 600; }
+.modal-close { cursor: pointer; font-size: 20px; color: var(--text2); background: none; border: none; line-height: 1; padding: 2px 6px; border-radius: 4px; }
+.modal-close:hover { background: var(--surface2); }
+.modal-body { padding: 16px 18px; }
+
+/* Cafe add row */
+.cafe-add { display: flex; gap: 8px; margin-top: 6px; }
+.cafe-add input { flex: 1; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  background: var(--text);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 2000;
+  opacity: 0;
+  transition: all .25s;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Empty */
+.empty { text-align: center; padding: 48px 20px; color: var(--text3); font-size: 13px; }
+.empty-icon { font-size: 32px; margin-bottom: 8px; }
+
+/* Inline cafe input toggle */
+.hidden { display: none !important; }
+
+/* Row actions */
+.row-actions { display: flex; gap: 4px; align-items: center; }
+
+/* Amount field highlight */
+.amount-remaining { color: var(--red); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.amount-ok { color: var(--green); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .search-bar input, .search-bar select { min-width: 100%; max-width: 100%; }
+  .search-bar { gap: 6px; }
+  .main { padding: 10px; }
+  .card-header { flex-direction: column; align-items: flex-start; }
+  th, td { padding: 7px 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-icon">DC</div>
+    <div>
+      <div class="logo-text">SUVIDHA DOCUMENTS</div>
+      <div class="logo-sub">Documentation Management</div>
+    </div>
+  </div>
+  <div class="topbar-date" id="live-datetime"></div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchMainTab('dashboard')">Dashboard</div>
+  <div class="nav-tab" onclick="switchMainTab('new')">+ New Application</div>
+  <div class="nav-tab" onclick="switchMainTab('all')">All Applications</div>
+</div>
+
+<div class="area-tabs" id="area-tabs-bar">
+  <div class="area-tab active" onclick="setAreaFilter('All')">All Areas <span class="area-count" id="ac-All">0</span></div>
+  <div class="area-tab" onclick="setAreaFilter('Rajouri Garden')">Rajouri Garden <span class="area-count" id="ac-Rajouri Garden">0</span></div>
+  <div class="area-tab" onclick="setAreaFilter('Janakpuri')">Janakpuri <span class="area-count" id="ac-Janakpuri">0</span></div>
+  <div class="area-tab" onclick="setAreaFilter('Vikaspuri')">Vikaspuri <span class="area-count" id="ac-Vikaspuri">0</span></div>
+  <div class="area-tab" onclick="setAreaFilter('Dwarka')">Dwarka <span class="area-count" id="ac-Dwarka">0</span></div>
+  <div class="area-tab" onclick="setAreaFilter('Matiala')">Matiala <span class="area-count" id="ac-Matiala">0</span></div>
+  <div class="area-tab" onclick="setAreaFilter('Najafgarh')">Najafgarh <span class="area-count" id="ac-Najafgarh">0</span></div>
+</div>
+
+<div class="main">
+
+  <!-- DASHBOARD -->
+  <div id="tab-dashboard">
+    <div class="stats" id="stats-grid"></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Today's Applications</span>
+        <span style="font-size:12px;color:var(--text3)" id="today-count-label"></span>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>App No.</th><th>Client</th><th>Certificate</th><th>Area</th><th>Status</th><th>Total</th><th>Paid</th><th>Payment</th></tr></thead>
+          <tbody id="today-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Status Overview</span>
+      </div>
+      <div class="card-body" id="status-overview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- NEW APPLICATION -->
+  <div id="tab-new" class="hidden">
+    <div class="card">
+      <div class="card-header"><span class="card-title">New Application Entry</span></div>
+      <div class="card-body">
+        <div class="section-label">Application Info</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Application Number</label>
+            <input class="input-id" id="f-appno" readonly>
+          </div>
+          <div class="form-group">
+            <label>Client Name *</label>
+            <input id="f-name" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input id="f-phone" placeholder="10-digit number" maxlength="10" type="tel">
+          </div>
+          <div class="form-group">
+            <label>Client Type *</label>
+            <select id="f-clienttype" onchange="toggleCafe()">
+              <option value="">Select type</option>
+              <option>Direct Client</option>
+              <option>Cafe / Agent</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="f-cafe-group">
+            <label>Cafe / Agent Name *</label>
+            <select id="f-cafe" onchange="checkAddCafe()">
+              <option value="">Select cafe</option>
+              <option value="__add__">+ Add New Cafe</option>
+            </select>
+            <div class="cafe-add hidden" id="cafe-add-row">
+              <input id="f-cafe-new" placeholder="Enter cafe name">
+              <button class="btn btn-sm btn-primary" onclick="addNewCafe()">Add</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Certificate Type *</label>
+            <select id="f-cert">
+              <option value="">Select certificate</option>
+              <option>Income</option><option>Caste</option><option>Domicile</option><option>Birth</option><option>Death</option><option>Non Creamy Layer</option><option>Surviving Member</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Area *</label>
+            <select id="f-area">
+              <option value="">Select area</option>
+              <option>Rajouri Garden</option><option>Janakpuri</option><option>Vikaspuri</option><option>Dwarka</option><option>Matiala</option><option>Najafgarh</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="f-status">
+              <option>Under Process</option><option>Pending for Decision</option><option>Issued</option><option>Rejected</option><option>Query Raised</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Submission Date *</label>
+            <input type="date" id="f-subdate">
+          </div>
+          <div class="form-group">
+            <label>Expected Date</label>
+            <input type="date" id="f-expdate">
+          </div>
+        </div>
+        <div class="section-label">Payment Details</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Total Amount (₹)</label>
+            <input type="number" id="f-total" placeholder="0" oninput="calcRem('f')">
+          </div>
+          <div class="form-group">
+            <label>Paid Amount (₹)</label>
+            <input type="number" id="f-paid" placeholder="0" oninput="calcRem('f')">
+          </div>
+          <div class="form-group">
+            <label>Remaining (₹) — Auto</label>
+            <input id="f-rem" readonly>
+          </div>
+          <div class="form-group">
+            <label>Payment Status</label>
+            <select id="f-pstatus">
+              <option>Unpaid</option><option>Partial</option><option>Paid</option>
+            </select>
+          </div>
+        </div>
+        <div class="section-label">Additional</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Notes</label>
+            <textarea id="f-notes" placeholder="Any additional remarks..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="saveApp()">Save Application</button>
+          <button class="btn" onclick="clearNewForm()">Clear Form</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL APPLICATIONS -->
+  <div id="tab-all" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title" id="all-title">All Applications</span>
+        <div class="search-bar">
+          <input id="s-q" placeholder="Search name, phone, app no..." oninput="renderAll()">
+          <select id="s-status" onchange="renderAll()">
+            <option value="">All Status</option>
+            <option>Under Process</option><option>Pending for Decision</option><option>Issued</option><option>Rejected</option><option>Query Raised</option>
+          </select>
+          <select id="s-cert" onchange="renderAll()">
+            <option value="">All Certificates</option>
+            <option>Income</option><option>Caste</option><option>Domicile</option><option>Birth</option><option>Death</option><option>Non Creamy Layer</option><option>Surviving Member</option>
+          </select>
+          <select id="s-ctype" onchange="renderAll()">
+            <option value="">All Client Types</option>
+            <option>Direct Client</option><option>Cafe / Agent</option>
+          </select>
+          <select id="s-cafe" onchange="renderAll()">
+            <option value="">All Cafes</option>
+          </select>
+          <select id="s-area" onchange="renderAll()">
+            <option value="">All Areas</option>
+            <option>Rajouri Garden</option><option>Janakpuri</option><option>Vikaspuri</option><option>Dwarka</option><option>Matiala</option><option>Najafgarh</option>
+          </select>
+          <button class="btn btn-sm" onclick="clearFilters()">Clear</button>
+        </div>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>App No.</th>
+              <th>Client</th>
+              <th>Phone</th>
+              <th>Type</th>
+              <th>Cafe</th>
+              <th>Certificate</th>
+              <th>Area</th>
+              <th>Status</th>
+              <th>Sub. Date</th>
+              <th>Exp. Date</th>
+              <th>Total</th>
+              <th>Paid</th>
+              <th>Rem.</th>
+              <th>Payment</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="all-tbody"></tbody>
+        </table>
+      </div>
+      <div id="all-empty" class="empty hidden">
+        <div class="empty-icon">📋</div>
+        No applications found.
+      </div>
+      <div style="padding:10px 14px;font-size:12px;color:var(--text3)" id="all-count-label"></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- EDIT MODAL -->
+<div class="modal-bg" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Edit Application</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-label">Application Info</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>App No.</label>
+          <input class="input-id" id="e-appno" readonly>
+        </div>
+        <div class="form-group">
+          <label>Client Name</label>
+          <input id="e-name">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input id="e-phone">
+        </div>
+        <div class="form-group">
+          <label>Client Type</label>
+          <select id="e-clienttype" onchange="toggleCafeEdit()">
+            <option>Direct Client</option><option>Cafe / Agent</option>
+          </select>
+        </div>
+        <div class="form-group hidden" id="e-cafe-group">
+          <label>Cafe / Agent Name</label>
+          <select id="e-cafe" onchange="checkAddCafeEdit()">
+            <option value="">Select cafe</option>
+            <option value="__add__">+ Add New Cafe</option>
+          </select>
+          <div class="cafe-add hidden" id="cafe-add-row-e">
+            <input id="e-cafe-new" placeholder="Enter cafe name">
+            <button class="btn btn-sm btn-primary" onclick="addNewCafeEdit()">Add</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Certificate Type</label>
+          <select id="e-cert">
+            <option>Income</option><option>Caste</option><option>Domicile</option><option>Birth</option><option>Death</option><option>Non Creamy Layer</option><option>Surviving Member</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Area</label>
+          <select id="e-area">
+            <option>Rajouri Garden</option><option>Janakpuri</option><option>Vikaspuri</option><option>Dwarka</option><option>Matiala</option><option>Najafgarh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="e-status">
+            <option>Under Process</option><option>Pending for Decision</option><option>Issued</option><option>Rejected</option><option>Query Raised</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Submission Date</label>
+          <input type="date" id="e-subdate">
+        </div>
+        <div class="form-group">
+          <label>Expected Date</label>
+          <input type="date" id="e-expdate">
+        </div>
+      </div>
+      <div class="section-label">Payment</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Total (₹)</label>
+          <input type="number" id="e-total" oninput="calcRem('e')">
+        </div>
+        <div class="form-group">
+          <label>Paid (₹)</label>
+          <input type="number" id="e-paid" oninput="calcRem('e')">
+        </div>
+        <div class="form-group">
+          <label>Remaining (₹)</label>
+          <input id="e-rem" readonly>
+        </div>
+        <div class="form-group">
+          <label>Payment Status</label>
+          <select id="e-pstatus">
+            <option>Unpaid</option><option>Partial</option><option>Paid</option>
+          </select>
+        </div>
+      </div>
+      <div class="section-label">Additional</div>
+      <div class="form-group full">
+        <label>Notes</label>
+        <textarea id="e-notes"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="updateApp()">Update Application</button>
+        <button class="btn" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ───── STATE ─────
+let apps = JSON.parse(localStorage.getItem('dms_v2_apps') || '[]');
+let cafes = JSON.parse(localStorage.getItem('dms_v2_cafes') || '[]');
+let editId = null;
+let activeArea = 'All';
+let activeMainTab = 'dashboard';
+
+function persist() {
+  localStorage.setItem('dms_v2_apps', JSON.stringify(apps));
+  localStorage.setItem('dms_v2_cafes', JSON.stringify(cafes));
+}
+
+// ───── UTILS ─────
+function genAppNo() {
+  const ts = Date.now().toString();
+  const rand = Math.floor(Math.random() * 9000 + 1000).toString();
+  return ts.slice(0, 8) + rand + Math.floor(Math.random() * 10);
+}
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+function fmtDate(d) {
+  if (!d) return '—';
+  const [y, m, day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+function fmtAmt(n) {
+  if (!n && n !== 0) return '—';
+  return '₹' + Number(n).toLocaleString('en-IN');
+}
+
+// ───── STATUS / PAYMENT BADGES ─────
+function statusBadge(s) {
+  const map = { 'Issued': 'issued', 'Under Process': 'process', 'Pending for Decision': 'pending', 'Rejected': 'rejected', 'Query Raised': 'query' };
+  return `<span class="badge b-${map[s] || 'process'}">${s}</span>`;
+}
+function payBadge(s) {
+  const map = { 'Paid': 'paid', 'Partial': 'partial', 'Unpaid': 'unpaid' };
+  return `<span class="badge b-${map[s] || 'unpaid'}">${s}</span>`;
+}
+function clientBadge(s) {
+  return s === 'Direct Client'
+    ? `<span class="badge b-direct">Direct</span>`
+    : `<span class="badge b-cafe">Cafe</span>`;
+}
+
+// ───── DATETIME ─────
+function updateDateTime() {
+  const now = new Date();
+  document.getElementById('live-datetime').textContent =
+    now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) +
+    ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+}
+updateDateTime();
+setInterval(updateDateTime, 30000);
+
+// ───── TABS ─────
+function switchMainTab(t) {
+  activeMainTab = t;
+  ['dashboard', 'new', 'all'].forEach(x => {
+    document.getElementById('tab-' + x).classList.toggle('hidden', x !== t);
+  });
+  document.querySelectorAll('.nav-tab').forEach((el, i) => {
+    el.classList.toggle('active', ['dashboard', 'new', 'all'][i] === t);
+  });
+  if (t === 'new') { initNewForm(); }
+  if (t === 'all') { renderAll(); syncCafeFilter(); }
+  if (t === 'dashboard') { renderDashboard(); }
+}
+
+function setAreaFilter(area) {
+  activeArea = area;
+  document.querySelectorAll('.area-tab').forEach(el => {
+    el.classList.toggle('active', el.textContent.trim().startsWith(area === 'All' ? 'All' : area));
+  });
+  if (activeMainTab === 'all') renderAll();
+  if (activeMainTab === 'dashboard') renderDashboard();
+  // sync area dropdown in filters
+  const sa = document.getElementById('s-area');
+  if (sa) sa.value = area === 'All' ? '' : area;
+}
+
+// ───── CAFE MANAGEMENT ─────
+function rebuildCafeSelects() {
+  ['f-cafe', 'e-cafe', 's-cafe'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const cur = el.value;
+    if (id === 's-cafe') {
+      el.innerHTML = '<option value="">All Cafes</option>' + cafes.map(c => `<option>${c}</option>`).join('');
+    } else {
+      el.innerHTML = '<option value="">Select cafe</option>' + cafes.map(c => `<option>${c}</option>`).join('') + '<option value="__add__">+ Add New Cafe</option>';
+    }
+    el.value = cur;
+  });
+}
+function toggleCafe() {
+  const v = document.getElementById('f-clienttype').value;
+  document.getElementById('f-cafe-group').classList.toggle('hidden', v !== 'Cafe / Agent');
+}
+function toggleCafeEdit() {
+  const v = document.getElementById('e-clienttype').value;
+  document.getElementById('e-cafe-group').classList.toggle('hidden', v !== 'Cafe / Agent');
+}
+function checkAddCafe() {
+  const v = document.getElementById('f-cafe').value;
+  document.getElementById('cafe-add-row').classList.toggle('hidden', v !== '__add__');
+}
+function checkAddCafeEdit() {
+  const v = document.getElementById('e-cafe').value;
+  document.getElementById('cafe-add-row-e').classList.toggle('hidden', v !== '__add__');
+}
+function addNewCafe() {
+  const nm = document.getElementById('f-cafe-new').value.trim();
+  if (!nm) { toast('Enter a cafe name'); return; }
+  if (!cafes.includes(nm)) { cafes.push(nm); persist(); rebuildCafeSelects(); }
+  document.getElementById('f-cafe').value = nm;
+  document.getElementById('cafe-add-row').classList.add('hidden');
+  document.getElementById('f-cafe-new').value = '';
+}
+function addNewCafeEdit() {
+  const nm = document.getElementById('e-cafe-new').value.trim();
+  if (!nm) { toast('Enter a cafe name'); return; }
+  if (!cafes.includes(nm)) { cafes.push(nm); persist(); rebuildCafeSelects(); }
+  document.getElementById('e-cafe').value = nm;
+  document.getElementById('cafe-add-row-e').classList.add('hidden');
+  document.getElementById('e-cafe-new').value = '';
+}
+
+// ───── PAYMENT CALC ─────
+function calcRem(prefix) {
+  const t = parseFloat(document.getElementById(prefix + '-total').value) || 0;
+  const p = parseFloat(document.getElementById(prefix + '-paid').value) || 0;
+  const r = Math.max(0, t - p);
+  document.getElementById(prefix + '-rem').value = r;
+  const ps = document.getElementById(prefix + '-pstatus');
+  if (t > 0 && p >= t) ps.value = 'Paid';
+  else if (p > 0) ps.value = 'Partial';
+  else ps.value = 'Unpaid';
+}
+
+// ───── NEW FORM ─────
+function initNewForm() {
+  document.getElementById('f-appno').value = genAppNo();
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-clienttype').value = '';
+  document.getElementById('f-cafe-group').classList.add('hidden');
+  document.getElementById('cafe-add-row').classList.add('hidden');
+  document.getElementById('f-cert').value = '';
+  document.getElementById('f-area').value = activeArea !== 'All' ? activeArea : '';
+  document.getElementById('f-status').value = 'Under Process';
+  document.getElementById('f-subdate').value = todayStr();
+  document.getElementById('f-expdate').value = '';
+  document.getElementById('f-total').value = '';
+  document.getElementById('f-paid').value = '';
+  document.getElementById('f-rem').value = '';
+  document.getElementById('f-pstatus').value = 'Unpaid';
+  document.getElementById('f-notes').value = '';
+  rebuildCafeSelects();
+}
+function clearNewForm() { initNewForm(); toast('Form cleared'); }
+
+function saveApp() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const ctype = document.getElementById('f-clienttype').value;
+  const cert = document.getElementById('f-cert').value;
+  const area = document.getElementById('f-area').value;
+  if (!name || !phone || !ctype || !cert || !area) { toast('Please fill all required (*) fields'); return; }
+  const cafe = ctype === 'Cafe / Agent' ? document.getElementById('f-cafe').value : '';
+  if (ctype === 'Cafe / Agent' && (!cafe || cafe === '__add__')) { toast('Select a cafe name'); return; }
+  const app = {
+    id: document.getElementById('f-appno').value,
+    name, phone, ctype, cafe, cert, area,
+    status: document.getElementById('f-status').value,
+    subdate: document.getElementById('f-subdate').value,
+    expdate: document.getElementById('f-expdate').value,
+    total: parseFloat(document.getElementById('f-total').value) || 0,
+    paid: parseFloat(document.getElementById('f-paid').value) || 0,
+    rem: parseFloat(document.getElementById('f-rem').value) || 0,
+    pstatus: document.getElementById('f-pstatus').value,
+    notes: document.getElementById('f-notes').value.trim(),
+    created: todayStr()
+  };
+  apps.unshift(app);
+  persist();
+  updateAreaCounts();
+  toast('Application saved successfully!');
+  switchMainTab('all');
+}
+
+// ───── RENDER DASHBOARD ─────
+function renderDashboard() {
+  const filtered = activeArea === 'All' ? apps : apps.filter(a => a.area === activeArea);
+  const totalIncome = filtered.reduce((s, a) => s + a.paid, 0);
+  const pending = filtered.reduce((s, a) => s + a.rem, 0);
+  const todayApps = filtered.filter(a => a.created === todayStr());
+  const issued = filtered.filter(a => a.status === 'Issued').length;
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Total Applications</div><div class="stat-value">${filtered.length}</div><div class="stat-sub">${activeArea === 'All' ? 'All areas' : activeArea}</div></div>
+    <div class="stat-card"><div class="stat-label">Total Income</div><div class="stat-value" style="color:var(--green)">${fmtAmt(totalIncome)}</div><div class="stat-sub">Collected</div></div>
+    <div class="stat-card"><div class="stat-label">Pending Payments</div><div class="stat-value" style="color:var(--amber)">${fmtAmt(pending)}</div><div class="stat-sub">Outstanding</div></div>
+    <div class="stat-card"><div class="stat-label">Today's Entries</div><div class="stat-value">${todayApps.length}</div><div class="stat-sub">${todayStr()}</div></div>
+    <div class="stat-card"><div class="stat-label">Issued</div><div class="stat-value" style="color:var(--green)">${issued}</div><div class="stat-sub">Completed</div></div>
+  `;
+  // today table
+  const tb = document.getElementById('today-tbody');
+  document.getElementById('today-count-label').textContent = `${todayApps.length} entr${todayApps.length === 1 ? 'y' : 'ies'}`;
+  if (todayApps.length === 0) {
+    tb.innerHTML = '<tr><td colspan="8" class="empty">No entries today.</td></tr>';
+  } else {
+    tb.innerHTML = todayApps.map(a => `<tr>
+      <td><span class="app-num">${a.id}</span></td>
+      <td>${a.name}</td>
+      <td>${a.cert}</td>
+      <td>${a.area}</td>
+      <td>${statusBadge(a.status)}</td>
+      <td>${fmtAmt(a.total)}</td>
+      <td>${fmtAmt(a.paid)}</td>
+      <td>${payBadge(a.pstatus)}</td>
+    </tr>`).join('');
+  }
+  // status overview
+  const statuses = ['Under Process', 'Pending for Decision', 'Issued', 'Rejected', 'Query Raised'];
+  const cls = { 'Issued': 'b-issued', 'Under Process': 'b-process', 'Pending for Decision': 'b-pending', 'Rejected': 'b-rejected', 'Query Raised': 'b-query' };
+  document.getElementById('status-overview').innerHTML = statuses.map(s => {
+    const cnt = filtered.filter(a => a.status === s).length;
+    return `<div style="text-align:center;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2)">
+      <div class="badge ${cls[s]}" style="margin-bottom:8px">${s}</div>
+      <div style="font-size:24px;font-weight:600">${cnt}</div>
+    </div>`;
+  }).join('');
+}
+
+// ───── RENDER ALL APPLICATIONS ─────
+function getFiltered() {
+  const q = (document.getElementById('s-q').value || '').toLowerCase();
+  const sf = document.getElementById('s-status').value;
+  const cf = document.getElementById('s-cert').value;
+  const ctf = document.getElementById('s-ctype').value;
+  const caf = document.getElementById('s-cafe').value;
+  const af = document.getElementById('s-area').value || (activeArea !== 'All' ? activeArea : '');
+  return apps.filter(a => {
+    if (q && !(a.name.toLowerCase().includes(q) || a.phone.includes(q) || a.id.includes(q))) return false;
+    if (sf && a.status !== sf) return false;
+    if (cf && a.cert !== cf) return false;
+    if (ctf && a.ctype !== ctf) return false;
+    if (caf && a.cafe !== caf) return false;
+    if (af && a.area !== af) return false;
+    return true;
+  });
+}
+function renderAll() {
+  const filtered = getFiltered();
+  const tb = document.getElementById('all-tbody');
+  const em = document.getElementById('all-empty');
+  const lbl = document.getElementById('all-count-label');
+  const areaLbl = activeArea !== 'All' ? ` — ${activeArea}` : '';
+  document.getElementById('all-title').textContent = `All Applications${areaLbl}`;
+  lbl.textContent = `Showing ${filtered.length} of ${apps.length} applications`;
+  if (filtered.length === 0) { tb.innerHTML = ''; em.classList.remove('hidden'); return; }
+  em.classList.add('hidden');
+  tb.innerHTML = filtered.map(a => `<tr>
+    <td><span class="app-num">${a.id}</span></td>
+    <td style="white-space:nowrap;font-weight:500">${a.name}</td>
+    <td>${a.phone}</td>
+    <td>${clientBadge(a.ctype)}</td>
+    <td style="color:var(--text2);font-size:12px">${a.cafe || '—'}</td>
+    <td>${a.cert}</td>
+    <td>${a.area}</td>
+    <td>${statusBadge(a.status)}</td>
+    <td style="white-space:nowrap">${fmtDate(a.subdate)}</td>
+    <td style="white-space:nowrap">${fmtDate(a.expdate)}</td>
+    <td>${fmtAmt(a.total)}</td>
+    <td>${fmtAmt(a.paid)}</td>
+    <td class="${a.rem > 0 ? 'amount-remaining' : 'amount-ok'}">${fmtAmt(a.rem)}</td>
+    <td>${payBadge(a.pstatus)}</td>
+    <td>
+      <div class="row-actions">
+        <button class="btn btn-icon btn-sm" onclick="openEdit('${a.id}')" title="Edit">✏️</button>
+        <button class="btn btn-icon btn-sm btn-wa" onclick="sendWA('${a.id}')" title="WhatsApp">📲</button>
+        <button class="btn btn-icon btn-sm btn-danger" onclick="delApp('${a.id}')" title="Delete">🗑</button>
+      </div>
+    </td>
+  </tr>`).join('');
+}
+
+function clearFilters() {
+  document.getElementById('s-q').value = '';
+  ['s-status', 's-cert', 's-ctype', 's-cafe', 's-area'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.selectedIndex = 0;
+  });
+  renderAll();
+}
+
+function syncCafeFilter() { rebuildCafeSelects(); }
+
+// ───── EDIT ─────
+function openEdit(id) {
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  editId = id;
+  document.getElementById('e-appno').value = a.id;
+  document.getElementById('e-name').value = a.name;
+  document.getElementById('e-phone').value = a.phone;
+  document.getElementById('e-clienttype').value = a.ctype;
+  toggleCafeEdit();
+  rebuildCafeSelects();
+  document.getElementById('e-cafe').value = a.cafe || '';
+  document.getElementById('e-cert').value = a.cert;
+  document.getElementById('e-area').value = a.area;
+  document.getElementById('e-status').value = a.status;
+  document.getElementById('e-subdate').value = a.subdate;
+  document.getElementById('e-expdate').value = a.expdate || '';
+  document.getElementById('e-total').value = a.total;
+  document.getElementById('e-paid').value = a.paid;
+  document.getElementById('e-rem').value = a.rem;
+  document.getElementById('e-pstatus').value = a.pstatus;
+  document.getElementById('e-notes').value = a.notes || '';
+  document.getElementById('edit-modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('edit-modal').classList.remove('open');
+  editId = null;
+}
+function updateApp() {
+  const idx = apps.findIndex(x => x.id === editId);
+  if (idx < 0) return;
+  const ctype = document.getElementById('e-clienttype').value;
+  const cafe = ctype === 'Cafe / Agent' ? document.getElementById('e-cafe').value : '';
+  apps[idx] = {
+    ...apps[idx],
+    name: document.getElementById('e-name').value.trim(),
+    phone: document.getElementById('e-phone').value.trim(),
+    ctype,
+    cafe: cafe === '__add__' ? '' : cafe,
+    cert: document.getElementById('e-cert').value,
+    area: document.getElementById('e-area').value,
+    status: document.getElementById('e-status').value,
+    subdate: document.getElementById('e-subdate').value,
+    expdate: document.getElementById('e-expdate').value,
+    total: parseFloat(document.getElementById('e-total').value) || 0,
+    paid: parseFloat(document.getElementById('e-paid').value) || 0,
+    rem: parseFloat(document.getElementById('e-rem').value) || 0,
+    pstatus: document.getElementById('e-pstatus').value,
+    notes: document.getElementById('e-notes').value.trim(),
+  };
+  persist();
+  closeModal();
+  renderAll();
+  updateAreaCounts();
+  toast('Application updated!');
+}
+
+// ───── DELETE ─────
+function delApp(id) {
+  if (!confirm('Delete this application? This cannot be undone.')) return;
+  apps = apps.filter(a => a.id !== id);
+  persist();
+  renderAll();
+  updateAreaCounts();
+  toast('Application deleted.');
+}
+
+// ───── WHATSAPP ─────
+function sendWA(id) {
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  const msg = `*DocCenter — Application Update*\n\n` +
+    `📋 *App No:* ${a.id}\n` +
+    `👤 *Client:* ${a.name}\n` +
+    `📞 *Phone:* ${a.phone}\n` +
+    `📄 *Certificate:* ${a.cert}\n` +
+    `📍 *Area:* ${a.area}\n` +
+    `${a.ctype === 'Cafe / Agent' && a.cafe ? `🏪 *Via:* ${a.cafe}\n` : ''}` +
+    `\n🔄 *Status:* ${a.status}\n` +
+    `📅 *Submitted:* ${fmtDate(a.subdate)}\n` +
+    `📅 *Expected:* ${fmtDate(a.expdate)}\n` +
+    `\n💰 *Total:* ${fmtAmt(a.total)}\n` +
+    `✅ *Paid:* ${fmtAmt(a.paid)}\n` +
+    `⏳ *Remaining:* ${fmtAmt(a.rem)}\n` +
+    `💳 *Payment:* ${a.pstatus}\n` +
+    `${a.notes ? `\n📝 *Notes:* ${a.notes}` : ''}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ───── AREA COUNTS ─────
+function updateAreaCounts() {
+  const areas = ['All', 'Rajouri Garden', 'Janakpuri', 'Vikaspuri', 'Dwarka', 'Matiala', 'Najafgarh'];
+  areas.forEach(area => {
+    const el = document.getElementById('ac-' + area);
+    if (el) el.textContent = area === 'All' ? apps.length : apps.filter(a => a.area === area).length;
+  });
+}
+
+// ───── INIT ─────
+rebuildCafeSelects();
+updateAreaCounts();
+renderDashboard();
+document.getElementById('f-appno').value = genAppNo();
+document.getElementById('f-subdate').value = todayStr();
+
+// close modal on bg click
+document.getElementById('edit-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
