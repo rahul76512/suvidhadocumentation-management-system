@@ -440,15 +440,15 @@ tr:hover td { background: var(--surface2); }
         <div class="form-grid">
           <div class="form-group">
             <label>Application Number</label>
-            <input class="input-id" id="f-appno" readonly>
+            <input class="input-id" id="f-appno" type="text" placeholder="Enter Application Number">
           </div>
           <div class="form-group">
             <label>Client Name *</label>
             <input id="f-name" placeholder="Full name">
           </div>
           <div class="form-group">
-            <label>Phone Number *</label>
-            <input id="f-phone" placeholder="10-digit number" maxlength="10" type="tel">
+            <label>Phone Number</label>
+            <input id="f-phone" placeholder="Phone number (optional)" type="text">
           </div>
           <div class="form-group">
             <label>Client Type *</label>
@@ -473,8 +473,14 @@ tr:hover td { background: var(--surface2); }
             <label>Certificate Type *</label>
             <select id="f-cert">
               <option value="">Select certificate</option>
-              <option>Income</option><option>Caste</option><option>Domicile</option><option>Birth</option><option>Death</option><option>Non Creamy Layer</option><option>Surviving Member</option>
+              <option value="Income">Income</option>
+              <option value="Caste">Caste</option>
+              <option value="Domicile">Domicile</option>
+              <option value="add_new">+ Add New Certificate</option>
             </select>
+            <div id="new-cert-box" style="display:none; margin-top:5px;">
+              <input type="text" id="new-cert-input" placeholder="Enter new certificate name">
+            </div>
           </div>
           <div class="form-group">
             <label>Area *</label>
@@ -560,6 +566,9 @@ tr:hover td { background: var(--surface2); }
             <option value="">All Areas</option>
             <option>Rajouri Garden</option><option>Janakpuri</option><option>Vikaspuri</option><option>Dwarka</option><option>Matiala</option><option>Najafgarh</option>
           </select>
+          <input type="date" id="from-date" onchange="renderAll()">
+          <input type="date" id="to-date" onchange="renderAll()">
+          <button class="btn btn-sm" onclick="downloadExcel()">Download Excel</button>
           <button class="btn btn-sm" onclick="clearFilters()">Clear</button>
         </div>
       </div>
@@ -847,13 +856,15 @@ function calcRem(prefix) {
 
 // ───── NEW FORM ─────
 function initNewForm() {
-  document.getElementById('f-appno').value = genAppNo();
+  document.getElementById('f-appno').value = '';
   document.getElementById('f-name').value = '';
   document.getElementById('f-phone').value = '';
   document.getElementById('f-clienttype').value = '';
   document.getElementById('f-cafe-group').classList.add('hidden');
   document.getElementById('cafe-add-row').classList.add('hidden');
   document.getElementById('f-cert').value = '';
+  document.getElementById('new-cert-box').style.display = 'none';
+  document.getElementById('new-cert-input').value = '';
   document.getElementById('f-area').value = activeArea !== 'All' ? activeArea : '';
   document.getElementById('f-status').value = 'Under Process';
   document.getElementById('f-subdate').value = todayStr();
@@ -871,14 +882,17 @@ function saveApp() {
   const name = document.getElementById('f-name').value.trim();
   const phone = document.getElementById('f-phone').value.trim();
   const ctype = document.getElementById('f-clienttype').value;
-  const cert = document.getElementById('f-cert').value;
+  let certValue = document.getElementById('f-cert').value;
+  if (certValue === 'add_new') {
+    certValue = document.getElementById('new-cert-input').value.trim();
+  }
   const area = document.getElementById('f-area').value;
-  if (!name || !phone || !ctype || !cert || !area) { toast('Please fill all required (*) fields'); return; }
+  if (!name || !ctype || !certValue || !area) { toast('Please fill all required (*) fields'); return; }
   const cafe = ctype === 'Cafe / Agent' ? document.getElementById('f-cafe').value : '';
   if (ctype === 'Cafe / Agent' && (!cafe || cafe === '__add__')) { toast('Select a cafe name'); return; }
   const app = {
     id: document.getElementById('f-appno').value,
-    name, phone, ctype, cafe, cert, area,
+    name, phone, ctype, cafe, cert: certValue, area,
     status: document.getElementById('f-status').value,
     subdate: document.getElementById('f-subdate').value,
     expdate: document.getElementById('f-expdate').value,
@@ -947,6 +961,8 @@ function getFiltered() {
   const ctf = document.getElementById('s-ctype').value;
   const caf = document.getElementById('s-cafe').value;
   const af = document.getElementById('s-area').value || (activeArea !== 'All' ? activeArea : '');
+  const fromDate = document.getElementById('from-date').value;
+  const toDate = document.getElementById('to-date').value;
   return apps.filter(a => {
     if (q && !(a.name.toLowerCase().includes(q) || a.phone.includes(q) || a.id.includes(q))) return false;
     if (sf && a.status !== sf) return false;
@@ -954,6 +970,8 @@ function getFiltered() {
     if (ctf && a.ctype !== ctf) return false;
     if (caf && a.cafe !== caf) return false;
     if (af && a.area !== af) return false;
+    if (fromDate && a.subdate < fromDate) return false;
+    if (toDate && a.subdate > toDate) return false;
     return true;
   });
 }
@@ -998,8 +1016,59 @@ function clearFilters() {
     const el = document.getElementById(id);
     if (el) el.selectedIndex = 0;
   });
+  document.getElementById('from-date').value = '';
+  document.getElementById('to-date').value = '';
   renderAll();
 }
+
+async function downloadExcel() {
+  const { data: userData } = await supabase.auth.getUser();
+
+  let query = supabase
+    .from('applications')
+    .select('*')
+    .eq('user_id', userData.user.id);
+
+  const fromDate = document.getElementById('from-date').value;
+  const toDate = document.getElementById('to-date').value;
+
+  if (fromDate && toDate) {
+    query = query
+      .gte('created_at', fromDate)
+      .lte('created_at', toDate + 'T23:59:59');
+  }
+
+  const { data, error } = await query;
+
+  if (error) {
+    alert('Error fetching data');
+    return;
+  }
+
+  const excelData = data.map(item => ({
+    'App No': item.appNo,
+    'Name': item.name,
+    'Phone': item.phone,
+    'Type': item.clientType,
+    'Cafe': item.cafe,
+    'Certificate': item.certificate,
+    'Area': item.area,
+    'Status': item.status,
+    'Total': item.total,
+    'Paid': item.paid,
+    'Remaining': item.remaining,
+    'Payment': item.paymentStatus,
+    'Date': item.created_at
+  }));
+
+  const worksheet = XLSX.utils.json_to_sheet(excelData);
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Applications');
+
+  XLSX.writeFile(workbook, 'Applications_Report.xlsx');
+}
+
+function loadApps() { renderAll(); }
 
 function syncCafeFilter() { rebuildCafeSelects(); }
 
@@ -1105,13 +1174,22 @@ function updateAreaCounts() {
 rebuildCafeSelects();
 updateAreaCounts();
 renderDashboard();
-document.getElementById('f-appno').value = genAppNo();
 document.getElementById('f-subdate').value = todayStr();
+document.getElementById('from-date').addEventListener('change', loadApps);
+document.getElementById('to-date').addEventListener('change', loadApps);
+document.getElementById('f-cert').addEventListener('change', function () {
+  if (this.value === 'add_new') {
+    document.getElementById('new-cert-box').style.display = 'block';
+  } else {
+    document.getElementById('new-cert-box').style.display = 'none';
+  }
+});
 
 // close modal on bg click
 document.getElementById('edit-modal').addEventListener('click', function(e) {
   if (e.target === this) closeModal();
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 </body>
 </html>
